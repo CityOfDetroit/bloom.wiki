@@ -32,6 +32,8 @@ Inside the file are definitions and overrides, such as:
 ## Individual containers
 - `docker build -t my-app .` - build an image and tag it with `my-app` from the current directory's `Dockerfile`.
 - `docker build -f Dockerfile.sites-public -t public-standalone .` - build the sites/public image from Dockerfile.sites-public and tag it with the label `public-standalone`.
+- `docker build --network=host -f Dockerfile.sites-public -t public-standalone .` - build the sites/public image but use the localhost networking during build time.
+  - Useful if your `getStaticProps()` are failing because building the container by itself tries to reach localhost, which does not address your workstation's localhost but addresses the docker container itself.
 - `docker run --env PORT=3000 -p 3000:3000 public-standalone` - run the image tagged `public-standalone`, pass in the environment variable PORT, and map the docker container's port 3000 to localhost:3000.
 - `docker run -it public-standalone /bin/sh` - open an interactive shell inside the docker image tagged `public-standalone`.
 - `docker run --env-file=".env" --network=bloom-detroit_backend backend-core-standalone` - run the image tagged `backend-core-standalone` with the environment variables defined in `.env` and connecting it to the docker network `bloom-detroit_backend`.
