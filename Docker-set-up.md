@@ -27,6 +27,8 @@ Inside the file are definitions and overrides, such as:
 - `docker-compose up --build -V` - rebuild all containers and remove all anonymous volumes (which are how the `node_modules/` directories are mounted in the containers).
 ## General docker
 - `docker network ls` - list all the available docker networks.
+- `docker build --no-cache` - build an image and don't use the cache for intermediate steps.
+  - Can be useful if you are trying to rebuild the `getStaticProps()`.
 ## Individual containers
 - `docker build -t my-app .` - build an image and tag it with `my-app` from the current directory's `Dockerfile`.
 - `docker build -f Dockerfile.sites-public -t public-standalone .` - build the sites/public image from Dockerfile.sites-public and tag it with the label `public-standalone`.
