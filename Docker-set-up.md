@@ -13,7 +13,8 @@ Due to the fact that we're using Yarn workspaces, any dependencies that are shar
 ## docker-compose.yml
 docker-compose is useful for bringing up and connecting all of these separate Docker containers together into a coherent site running locally.
 
-!! Important Note !!
+**!! Important Note !!**
+
 The docker-compose is set up in such a way that only the development stages of the containers are run. This means that you could have a working `docker-compose up` but still fail if you attempt to deploy the containers. This would mean that there is likely a problem in the `production` stage of the Dockerfile and to debug, you should start some portion of the containers with `docker-compose up <service1> <service2>` and then attempt to build and run the container you're debugging by itself. This will ensure that you're running with the production version. Alternatively, we could create a separate `docker-compose.yml` to use for testing production builds.
 
 Inside the file are definitions and overrides, such as:
