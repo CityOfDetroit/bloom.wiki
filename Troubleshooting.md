@@ -4,6 +4,7 @@
     - The production site had nothing in the database as shown by using https://backend-core-tj3gg4i5eq-uc.a.run.app/docs/ to execute a few queries.
     - The _deployed_ partners and public sites were able to login and display applications and listings management, how?
     - Answer: when the images were being built, the env variable BACKEND_API_BASE was undefined in GCP, so it used the default value of localhost:3100 to build all the links and get the static props. Then, when I clicked login, the production site talked to the _dev instance_ of backend/core running on my local machine! Very unexpected.
+
 # General
 - Permission denied on one of the build folders (backend/core/dist/, node_modules/, sites/partners/.next/, sites/partners/node_modules/).
   - This seems to happen due to the containers running as the root user in the container and the directories are mounted from the containers to prevent copying/overwriting the container's internal directories with the external directory. The docker-compose does not seem to work without those lines and if we remove all the directory mounts then we wouldn't get edit/refresh.
@@ -18,3 +19,7 @@
     brew services stop redis-server
     brew services stop postgresql
   ```
+
+# Deployment
+- backend/core fails to deploy with `Please run yarn db:migration:run before starting the app`.
+  - Currently, you need to either deploy the Dockerfile.run_migration, which will run the migration before starting backend/core, or connect to the database manually and run the migration.
