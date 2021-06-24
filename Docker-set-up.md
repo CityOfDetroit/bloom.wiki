@@ -33,6 +33,8 @@ Inside the file are definitions and overrides, such as:
 - `docker network ls` - list all the available docker networks.
 - `docker build --no-cache` - build an image and don't use the cache for intermediate steps.
   - Can be useful if you are trying to rebuild the `getStaticProps()`.
+- `docker images` - view all images docker has built
+- `docker image prune` - prune any unused images; useful for freeing up disk space.
 ## Individual containers
 - `docker build -t my-app .` - build an image and tag it with `my-app` from the current directory's `Dockerfile`.
 - `docker build -f Dockerfile.sites-public -t public-standalone .` - build the sites/public image from Dockerfile.sites-public and tag it with the label `public-standalone`.
