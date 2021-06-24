@@ -11,5 +11,7 @@ To only contribute the relevant changes, we need to cherry-pick the relevant com
 `git cherry-pick <commit id>`
 5. Push it up to our repo.  
 `git push -u origin contribute/username-feature`
-6. Go to the Github UI and open a PR against `bloom-housing/bloom`'s `master` branch.
+6. Go to the Github UI and open a PR against `bloom-housing/bloom`'s `dev` branch.
+
+If you have a lot of merge issues, try steps 1-3 again but use `upstream/dev` instead to get Exygy's most recent changes. It seems like `master` is their more stable "release" branch, and `dev` is the current in-progress work.
 
