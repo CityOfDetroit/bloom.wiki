@@ -6,4 +6,5 @@
     - Answer: when the images were being built, the env variable BACKEND_API_BASE was undefined in GCP, so it used the default value of localhost:3100 to build all the links and get the static props. Then, when I clicked login, the production site talked to the _dev instance_ of backend/core running on my local machine! Very unexpected.
 - Permission denied on one of the build folders (backend/core/dist/, node_modules/, sites/partners/.next/, sites/partners/node_modules/).
   - This seems to happen due to the containers running as the root user in the container and the directories are mounted from the containers to prevent copying/overwriting the container's internal directories with the external directory. The docker-compose does not seem to work without those lines and if we remove all the directory mounts then we wouldn't get edit/refresh.
-  - The fix is easy - just `sudo rm` those directories, or `sudo yarn clean`.
+  - One idea for fixing this is to CHOWN the /usr/src/app directory and then switch to a different user inside the container, but if we used a generic user like node:node for permissions, I don't think that would still give your local user permission to edit those directories.
+  - The workaround is easy - just `sudo rm` those directories, or `sudo yarn clean`.
