@@ -46,3 +46,7 @@ Inside the file are definitions and overrides, such as:
   - This is particularly useful if you're testing a standalone image but want to connect it up to some backend containers that you have running via `docker-compose`.
 - `docker run --env-file=".env" --network=host backend-core-standalone` - run the image tagged `backend-core-standalone` but use the host's networking to resolve DNS.
   - This is useful in case you want the container to talk to ports on your local machine that are being used by other services not running in a docker container (and thus are not addressable via docker's internal networking).
+
+### UI components
+- `docker build -f Dockerfile.ui-components -t ui-components .`
+- `docker run -p 40953:40953 ui-components`
