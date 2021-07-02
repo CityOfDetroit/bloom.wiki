@@ -8,7 +8,7 @@
   ```
 - Start it and use the TCP sockets.
   ```
-  ./cloud_sql_proxy -instances=INSTANCE_CONNECTION_NAME=tcp:5432 -ip_address_types=PRIVATE
+  ./cloud_sql_proxy -instances=INSTANCE_CONNECTION_NAME=tcp:5432
   ```
 - Change env variables to production values.
   - It is sufficient for your .env file to have `DATABASE_URL=postgres://PRODUCTION_USER:PRODUCTION_PW@localhost:5432/bloom`.
