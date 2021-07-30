@@ -40,4 +40,4 @@
 
 ## Interactive
 * @willrlin can't get `cypress open` to open anything, thus running in non-headless mode is not an option for me.
-* In [#171](#171), @anders-schneider said he could get the cypress desktop app to show up but not run the tests.
+* In [#171](bloom/issues/171), @anders-schneider said he could get the cypress desktop app to show up but not run the tests.
