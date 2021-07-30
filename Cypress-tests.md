@@ -37,3 +37,7 @@
   * Edited `cypress.json` to have `localhost:3001`
 * `yarn test:headless`
   * Broken, also in `bloom-housing/bloom`.
+
+## Interactive
+* @willrlin can't get `cypress open` to open anything, thus running in non-headless mode is not an option for me.
+* In #171, @anders-schneider said he could get the cypress desktop app to show up but not run the tests.
