@@ -12,3 +12,11 @@
   * `cd backend/core && yarn db:reseed`
 * `yarn test:app:public:headless`
   * All specs pass!
+
+# Running on CityOfDetroit/bloom
+* Ensure redis/postgres are running
+* Seed with test data
+  * `cd backend/core`
+  * `yarn db:reseed`
+* `yarn dev:backend` in a separate terminal
+* 
