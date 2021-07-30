@@ -19,7 +19,21 @@
   * `cd backend/core`
   * `yarn db:reseed`
 * `yarn dev:backend` in a separate terminal
+
+## sites/public
 * `yarn test:app:public:headless`
   * see failures
 * Run once you know the backend is running
   * `cd sites/public && yarn test:headless`
+
+## sites/partners
+* `cd sites/partners`
+* `yarn test:headless`
+  * ```
+    [1] Cypress could not verify that this server is running:
+    [1]
+    [1]   > http://localhost:3000
+    ```
+  * Edited `cypress.json` to have `localhost:3001`
+* `yarn test:headless`
+  * Broken, also in `bloom-housing/bloom`.
