@@ -8,3 +8,7 @@
     * `yarn test:e2e:local` - this command has the `bloom_test` database setup
 * `yarn test:app:public:headless`
   * `QueryFailedError: relation "paper_applications" does not exist`
+  * Maybe it's actually my production database that's not set up correctly.
+  * `cd backend/core && yarn db:reseed`
+* `yarn test:app:public:headless`
+  * All specs pass!
