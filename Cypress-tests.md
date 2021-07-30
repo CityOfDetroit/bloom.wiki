@@ -1,0 +1,10 @@
+# Getting it running on bloom-housing/bloom
+* Ensure redis/postgres are running.
+* `yarn dev:backend` in a separate terminal.
+* `yarn test:app:public:headless`
+  * `QueryFailedError: relation "paper_applications" does not exist`
+  * I wonder if my bloom_test database is not set up correctly?
+    * `cd backend/core`
+    * `yarn test:e2e:local` - this command has the `bloom_test` database setup
+* `yarn test:app:public:headless`
+  * `QueryFailedError: relation "paper_applications" does not exist`
