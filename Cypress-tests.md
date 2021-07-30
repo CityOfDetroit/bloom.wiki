@@ -19,4 +19,7 @@
   * `cd backend/core`
   * `yarn db:reseed`
 * `yarn dev:backend` in a separate terminal
-* 
+* `yarn test:app:public:headless`
+  * see failures
+* Run once you know the backend is running
+  * `cd sites/public && yarn test:headless`
