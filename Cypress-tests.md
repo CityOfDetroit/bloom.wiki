@@ -39,5 +39,5 @@
   * Broken, also in `bloom-housing/bloom`.
 
 ## Interactive
-* @willrlin can't get `cypress open` to open anything, thus running in non-headless mode is not an option for me.
+* @willrlin was able to get `yarn cypress open` to work in linux. I changed the browser to Electron and was able to run tests and see log output.
 * In [#171](https://github.com/CityOfDetroit/bloom/issues/171), @anders-schneider said he could get the cypress desktop app to show up but not run the tests.
