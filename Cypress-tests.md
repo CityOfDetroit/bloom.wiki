@@ -38,6 +38,10 @@
 * `yarn test:headless`
   * Broken, also in `bloom-housing/bloom`.
 
-## Interactive
+# Interactive
 * @willrlin was able to get `yarn cypress open` to work in linux. I changed the browser to Electron and was able to run tests and see log output.
 * In [#171](https://github.com/CityOfDetroit/bloom/issues/171), @anders-schneider said he could get the cypress desktop app to show up but not run the tests.
+
+## Debugging
+* Add `.debug()` to places where you need to debug an interactive run and then ensure developer tools are open in your browser when the test is run.
+* Example: `cy.request("GET", listingsUrl).debug()`
