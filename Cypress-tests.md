@@ -5,14 +5,14 @@
   * `yarn db:reseed`
 * `yarn dev:backend` in a separate terminal
 
-# Running sites/public
+# Running `sites/public`
 * `yarn test:app:public:headless`
   * see failures
 * Run once you know the backend is running
   * `cd sites/public && yarn test:headless`
-** WARNING **: the tests modify your database, so you may need to `db:reseed` if you see failures on the second or later run.
+* WARNING: the tests modify your database, so you may need to `db:reseed` if you see failures on the second or later run.
 
-## sites/partners
+# Running `sites/partners`
 * `cd sites/partners`
 * `yarn test:headless`
   * ```
