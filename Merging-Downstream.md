@@ -4,9 +4,9 @@ Mostly taken from [Github's documentation](https://docs.github.com/en/github/col
 
 ```
 # Checkout a new branch based on main
-git co main
+git checkout main
 git pull
-git co -b upstream-merge
+git checkout -b upstream-merge
 # Fetch upstream to ensure it's up to date
 # This assumes that you have configured upstream
 git fetch upstream
