@@ -11,7 +11,7 @@ git co -b upstream-merge
 # This assumes that you have configured upstream
 git fetch upstream
 # Merge from the default upstream branch into the new branch
-git pull --no-ff upstream master
+git pull --no-ff upstream dev
 # There will likely be merge conflicts. Resolve them.
 # Commit all the files in a merge commit.
 git commit
