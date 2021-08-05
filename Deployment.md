@@ -1,4 +1,11 @@
-# Connecting to the deployed CloudSQL instance
+# Running database migrations on the deployed CloudSQL instance
+
+- `cd bin/`
+- `cp .env.template .env`
+- Replace values in `.env` with real production values
+- `./run_prod_database_migration.sh`
+
+# Breakglass access to the deployed CloudSQL instance
 
 - Using https://cloud.google.com/sql/docs/postgres/connect-admin-proxy
 - Download and install Cloud SQL Auth proxy and make it executable.
