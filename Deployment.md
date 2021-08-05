@@ -6,7 +6,7 @@
 - `./run_prod_database_migration.sh`
 
 # Breakglass access to the deployed CloudSQL instance
-*TODO*: this shouldn't typically be used, make that more clear
+***TODO***: this shouldn't typically be used, make that more clear
 
 - Using https://cloud.google.com/sql/docs/postgres/connect-admin-proxy
 - Download and install Cloud SQL Auth proxy and make it executable.
