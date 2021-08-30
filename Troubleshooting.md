@@ -22,4 +22,4 @@
 
 # Deployment
 - backend/core fails to deploy with `Please run yarn db:migration:run before starting the app`.
-  - Currently, you need to either deploy the Dockerfile.run_migration, which will run the migration before starting backend/core, or connect to the database manually and run the migration.
+  - Ensure that your postgres service or container is stopped. Then run the `run_prod_database_migration.sh` script from the `bin/` directory.
