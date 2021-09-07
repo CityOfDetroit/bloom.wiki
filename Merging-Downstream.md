@@ -7,9 +7,9 @@ Mostly taken from [Github's documentation](https://docs.github.com/en/github/col
 git checkout main
 git pull
 git checkout -b upstream-merge
-# Fetch upstream to ensure it's up to date
+# Fetch upstream/dev branch to ensure it's up to date
 # This assumes that you have configured upstream
-git fetch upstream
+git fetch upstream dev
 # Merge from the default upstream branch into the new branch
 git pull --no-ff upstream dev
 # There will likely be merge conflicts. Resolve them.
