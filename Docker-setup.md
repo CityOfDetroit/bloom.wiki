@@ -1,7 +1,7 @@
 # Background
 Using containers to manage the different portions of the application makes it easier for developers to get started and for deploying to different platforms.
 
-# Current set up
+# Current setup
 We have Dockerfile's for each section of the app:
 - ui-components Storybook
 - Public NextJS app in sites/public
