@@ -3,17 +3,17 @@ This guide helps you get started running and interacting with a local developmen
 See also [Bloom's setup wiki](https://github.com/bloom-housing/bloom/wiki/Setup).
 
 # Installing packages
-1. Decide whether to use the Docker containers to manage postgres and redis or have those services installed directly on your machine.
+Decide whether to use the Docker containers to manage postgres and redis or have those services installed directly on your machine.
 
 ## Install node
-* At the time of editing, this project requires Node 14.
+NOTE: At the time of editing, this project requires Node 14.
 
-1. Make sure you have node installed with `npm -v`
-2. Install node if you don't have it. You may want to use `nvm` if you need access to multiple versions. Here is a [super helpful link](https://johnpapa.net/node-and-npm-without-sudo/) on installing node without `sudo`.
+* Make sure you have node installed with `npm -v`
+* Install node if you don't have it. You may want to use `nvm` if you need access to multiple versions. Here is a [super helpful link](https://johnpapa.net/node-and-npm-without-sudo/) on installing node without `sudo`.
 
 ## Install yarn
-3. Check if you have yarn installed with `yarn -v`
-4. If you don't have yarn, install with `npm install --global yarn`
+* Check if you have yarn installed with `yarn -v`
+* If you don't have yarn, install with `npm install --global yarn`
 
 ## Install and set up postgres
 1. [Install PostgreSQL](https://www.postgresql.org)
