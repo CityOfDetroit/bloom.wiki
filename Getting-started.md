@@ -1,5 +1,7 @@
 This guide helps you get started running and interacting with a local development server and tests.
 
+See also [Bloom's setup wiki](https://github.com/bloom-housing/bloom/wiki/Setup).
+
 # Setting up your environment
 1. [Join GitHub](https://github.com/join).
 1. [Install git](https://github.com/git-guides/install-git) on your machine.
