@@ -20,3 +20,4 @@
 ## [Troubleshooting](https://github.com/CityOfDetroit/bloom/wiki/Troubleshooting)
 ## Helpful links
   * [Bloom repository](https://github.com/bloom-housing/bloom)
+  * [Bloom's overview diagram](https://github.com/bloom-housing/bloom/wiki/Overview)
