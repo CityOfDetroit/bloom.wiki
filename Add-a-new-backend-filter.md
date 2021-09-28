@@ -1,10 +1,11 @@
-Design Doc for filters is at:
-in Box [here](https://app.box.com/integrations/googledss/openGoogleEditor?fileId=839071952572&trackingId=3#heading=h.irnobk67kgmb). Note that URL format may have changed since it was written
+Design Doc for filters is in Box [here](https://app.box.com/integrations/googledss/openGoogleEditor?fileId=839071952572&trackingId=3#heading=h.irnobk67kgmb). Note that URL format may have changed since it was written
 
 There are a couple steps necessary to add a new filter. They differ slightly if the filter value can be looked up in the database directly (a “generic filter”), or if it will need to be transformed into a new value when adding it to the query (a “custom filter”).
 
 ## Filters Background
+Filters are represented as an array of `ListingsFilterParams`, each of which has a `$comparison` to use for that filter, the filter field, and whether the filter should include listings that are missing data (`$include_nulls`). This is read from the URL by the listings controller an passed through to the listings service, which then calls `addFilters()` to actually add the filters to the query.
 
+The query is performed in two steps. An initial `innerFilteredQuery` gets the listing ids for the listings that match thee filter, sort, and pagination criteria, and then an outer query joins on all the tables necessary to get all the data for a listing.
 
 ## Preventing SQL Injection Vulnerabilities
 For either generic or custom filters, make sure you do not introduce a SQL injections vulnerability. SQL Injection vulnerabilities happen when user provided text is inserted directly into a query, without escaping or validating it.
