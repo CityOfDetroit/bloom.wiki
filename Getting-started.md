@@ -20,13 +20,13 @@ NOTE: At the time of editing, this project requires Node 14.
   - On Linux, you can follow [these steps](https://linuxize.com/post/how-to-install-postgresql-on-debian-9/).
   - If you are hoping to rely on your username with `sudo -u postgres createuser your_username -s`, you'll need to edit your `pg_hba.conf` to `trust` local connections to the db.
   - Otherwise, you can create a user WITH a password (like bloom-dev, password bloom1) and put that in your `.env`:
-```
-> sudo -u postgres psql
-> CREATE USER lemmy WITH PASSWORD 'myPassword';
-```
+    ```
+    sudo -u postgres psql
+    CREATE USER lemmy WITH PASSWORD 'myPassword';
+    ```
   - Restart the service afterward: `sudo service postgresql restart`
-2. Verify you have a postgres server running (this should happen automatically in the last step) with `psql postgres`. This should launch you into a `psql` shell, which you can exit with `\quit`.
-3. Create a database with a name matching your username:
+1. Verify you have a postgres server running (this should happen automatically in the last step) with `psql postgres`. This should launch you into a `psql` shell, which you can exit with `\quit`.
+1. Create a database with a name matching your username:
 ```
 $ psql postgress
 postgres=# CREATE DATABASE your_username_here;
@@ -35,22 +35,22 @@ postgres=# \quit
 
 ## Install redis
 1. [Install Redis](https://redis.io/topics/quickstart)
-2. Open a terminal and start a redis server with `redis-server`.
-3. To check that the server is running, open another terminal and run `redis-cli ping`.
+1. Open a terminal and start a redis server with `redis-server`.
+1. To check that the server is running, open another terminal and run `redis-cli ping`.
 
 # Setting up the repo and database
 ## Cloning the repository
 1. [Join GitHub](https://github.com/join).
-2. [Install git](https://github.com/git-guides/install-git) on your machine.
-3. Clone the repository.
+1. [Install git](https://github.com/git-guides/install-git) on your machine.
+1. Clone the repository.
 
     Run this in your terminal (and/or refer to [this guide](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository)):
 
     ```
     git clone git@github.com:CityOfDetroit/bloom.git
     ```
-4. In `backend/core`, copy `.env.template` into `.env`
-5. Edit `.env` to look like this:
+1. In `backend/core`, copy `.env.template` into `.env`
+15. Edit `.env` to look like this:
 ```
 PORT=3100
 NODE_ENV=development
