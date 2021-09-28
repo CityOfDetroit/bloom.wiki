@@ -32,8 +32,6 @@ Instead, we need to either
 ## Generic Filter
 A generic filter is one where the value provided to the filter is what will be looked up in the database. For example, with `?filter[0][bedrooms]=3`, the backend query will include something like `WHERE unit_type.numBedrooms = 3`.
 
-~Look at the changes in this PR, which added the zip codes filter to the backend, for reference on most of the changes necessary for a "generic" filter.~
-
 To add a new generic filter to the backend we:
 1. Update the `ListingFilterKeys` enum with the name of the new filter.
 2. Add a property to `ListingFilterParams` in `listing.dto.ts` with the new filter key.
