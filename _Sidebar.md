@@ -6,8 +6,13 @@
   * [Reviewing PRs](https://github.com/CityOfDetroit/bloom/wiki/PR-reviews)
 ## Common workflows
   * [Regenerating backend-swagger](https://github.com/CityOfDetroit/bloom/wiki/Regenerate-backend-swagger.ts)
+  * [Adding a frontend filter](https://github.com/CityOfDetroit/bloom/wiki/Add-a-new-frontend-filter)
+  * [Adding a backend filter](https://github.com/CityOfDetroit/bloom/wiki/Add-a-new-backend-filter)
 ## Fork interactions
   * [Contributing Upstream](https://github.com/CityOfDetroit/bloom/wiki/Contributing-Upstream)
   * [Merging Downstream](https://github.com/CityOfDetroit/bloom/wiki/Merging-Downstream)
+## Technical docs
+  * [Listing schema](https://github.com/CityOfDetroit/bloom/wiki/Listing-schema)
+  * [Docker setup](https://github.com/CityOfDetroit/bloom/wiki/Docker-setup)
 ## [Deployment](https://github.com/CityOfDetroit/bloom/wiki/Deployment)
 ## [Troubleshooting](https://github.com/CityOfDetroit/bloom/wiki/Troubleshooting)
