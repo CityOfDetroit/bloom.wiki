@@ -44,7 +44,8 @@ A launch.json that will add configurations for all the sites, as well as some te
       "restart": true,
       "sourceMaps": true,
       "cwd": "${workspaceFolder}/sites/public"
-    },    {
+    },
+    {
       "name": "Attach to Partners Site",
       "port": 9231,
       "request": "attach",
