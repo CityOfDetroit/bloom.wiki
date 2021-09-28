@@ -20,6 +20,9 @@
     brew services stop redis-server
     brew services stop postgresql
   ```
+- Local site takes forever to become available
+  - Depending on your machine, if you're starting a dev build locally, sometimes it can take a _really_ long time (O(minutes)) for the `/listings` endpoint to become available. If you're having this problem, trying starting just the public or partner portal instead of both portals.
+  - We think this is because of complex table joins, but more investigation is required.
 
 # Deployment
 - backend/core fails to deploy with `Please run yarn db:migration:run before starting the app`.
