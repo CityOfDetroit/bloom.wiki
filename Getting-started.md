@@ -2,13 +2,12 @@ This guide helps you get started running and interacting with a local developmen
 
 See also [Bloom's setup wiki](https://github.com/bloom-housing/bloom/wiki/Setup).
 
-# Setting up your environment
+# Setting up the repo and database
 1. [Join GitHub](https://github.com/join).
 1. [Install git](https://github.com/git-guides/install-git) on your machine.
 1. Clone the repository.
 
-    Run this in your terminal (and/or refer to [this guide](https://docs.github.com/en/github/creating-cloning-and-archiving- 
-    repositories/cloning-a-repository)):
+    Run this in your terminal (and/or refer to [this guide](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository)):
 
     ```
     git clone git@github.com:CityOfDetroit/bloom.git
@@ -44,3 +43,30 @@ Ensure that both services are running locally before proceeding.
         ```
         docker-compose up -d redis postgres
         ````
+
+# Installing packages
+
+1. Install `npm` and `node`.
+
+    * At the time of editing, this project requires Node 14.
+    * For linux machines, install the node package manager using apt:
+
+    ```
+    sudo apt-get install npm
+    sudo npm install -g npm
+    ```
+
+    * If `node --version` returns anything other than 14, you'll need to install `nvm` or another way to manage node versions.
+    * Follow [the instructions](https://github.com/nvm-sh/nvm#installing-and-updating) for installing and configuring `nvm` to use Node 14
+
+1. Install `yarn`.
+
+    * Install `yarn` globally by using:
+    
+    ```
+    sudo npm install -g yarn
+    ```
+
+    * Although you could install it locally instead of globally by 
+
+1. Run `yarn install:all`, which will run `yarn install` at both the top level and in `backend/core`.
