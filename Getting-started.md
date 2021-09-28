@@ -3,7 +3,6 @@ This guide helps you get started running and interacting with a local developmen
 See also [Bloom's setup wiki](https://github.com/bloom-housing/bloom/wiki/Setup).
 
 # Installing packages
-Decide whether to use the Docker containers to manage postgres and redis or have those services installed directly on your machine.
 
 ## Install node
 NOTE: At the time of editing, this project requires Node 14.
@@ -15,7 +14,15 @@ NOTE: At the time of editing, this project requires Node 14.
 * Check if you have yarn installed with `yarn -v`
 * If you don't have yarn, install with `npm install --global yarn`
 
-## Install and set up postgres
+## Set up database
+
+For managing redis and postgres, you need to decide whether to:
+* [Install and use directly on your machine]
+* [Install and use Docker containers]
+
+## Install directly
+
+### Install and set up postgres
 1. [Install PostgreSQL](https://www.postgresql.org)
   - On Linux, you can follow [these steps](https://linuxize.com/post/how-to-install-postgresql-on-debian-9/).
   - If you are hoping to rely on your username with `sudo -u postgres createuser your_username -s`, you'll need to edit your `pg_hba.conf` to `trust` local connections to the db.
@@ -33,10 +40,33 @@ postgres=# CREATE DATABASE your_username_here;
 postgres=# \quit
 ```
 
-## Install redis
+### Install redis
 1. [Install Redis](https://redis.io/topics/quickstart)
 1. Open a terminal and start a redis server with `redis-server`.
 1. To check that the server is running, open another terminal and run `redis-cli ping`.
+
+## Using Docker containers
+1. [Install Docker](https://www.docker.com/get-started)
+1. [Install Docker Compose](https://docs.docker.com/compose/install)
+1. Add this line to your `~/.bashrc` file for authentication to the postgres container as the correct user:
+
+    ```
+    export PGUSER=postgres
+    ```
+
+1. Navigate to the `bloom` directory that you created when you cloned the repo and run the following:
+
+    ```
+    docker-compose up redis postgres
+    ```
+
+    * You should see some output indicating that the containers have successfully started.
+    * If you wish to stop running the services, you can Ctl-C to kill the processes.
+    * If you wish to run the containers in the background and not need to keep the terminal open, kill the previous containers and run:
+
+        ```
+        docker-compose up -d redis postgres
+        ````
 
 # Setting up the repo and database
 ## Cloning the repository
@@ -88,27 +118,3 @@ postgres=# \quit
     $ psql bloom
     bloom=# select count(*) from units;
     ```
-
-
-## Using Docker containers
-1. [Install Docker](https://www.docker.com/get-started)
-1. [Install Docker Compose](https://docs.docker.com/compose/install)
-1. Add this line to your `~/.bashrc` file for authentication to the postgres container as the correct user:
-
-    ```
-    export PGUSER=postgres
-    ```
-
-1. Navigate to the `bloom` directory that you created when you cloned the repo and run the following:
-
-    ```
-    docker-compose up redis postgres
-    ```
-
-    * You should see some output indicating that the containers have successfully started.
-    * If you wish to stop running the services, you can Ctl-C to kill the processes.
-    * If you wish to run the containers in the background and not need to keep the terminal open, kill the previous containers and run:
-
-        ```
-        docker-compose up -d redis postgres
-        ````
