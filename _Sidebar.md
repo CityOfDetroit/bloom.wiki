@@ -18,4 +18,5 @@
   * [Bloom tech stack](https://github.com/bloom-housing/bloom/wiki/Tech-Stack-&-Design-Stack)
 ## [Deployment](https://github.com/CityOfDetroit/bloom/wiki/Deployment)
 ## [Troubleshooting](https://github.com/CityOfDetroit/bloom/wiki/Troubleshooting)
+## Helpful links
   * [Bloom repository](https://github.com/bloom-housing/bloom)
