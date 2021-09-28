@@ -40,7 +40,7 @@ To add a new generic filter to the backend we:
 5. If you’re using one of the comparisons already in the `Compare` enum in `filter.dto.ts`, then skip to step 8.
 6. If you’re not using one of the comparisons in the `Compare` enum, then add it to the `Compare` enum in `filter.dto.ts`.
 7. Then, add a case for your new comparison in the switch statement in `addFilters()` in `backend/core/src/shared/filter/index.ts`.
-8. Add your new filter to the switch statement in `getComparisonForFilter()` in `ui-components/src/helpers/filters.ts`, so the frontend knows which comparison to tell the backend to use. (Eventually this map may get moved to the backend directly.)
+8. Add your new filter to the switch statement in `getComparisonForFilter()` in `ui-components/src/helpers/filters.ts`, so the frontend knows which comparison to tell the backend to use. Generally, the rest of the frontend makes assumptions about what comparison to use for a filter (`minRent` will use `>=` for example) but the backend needs to be told what comparison to use, so this map is where that comparison is looked up. Eventually this map may get moved to the backend directly.
 9. Add tests for your new filter in `listings.e2e-spec.ts` and `listings.service.spec.ts`.
 
 ## Custom Filter
