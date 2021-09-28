@@ -2,24 +2,83 @@ This guide helps you get started running and interacting with a local developmen
 
 See also [Bloom's setup wiki](https://github.com/bloom-housing/bloom/wiki/Setup).
 
+# Installing packages
+1. Decide whether to use the Docker containers to manage postgres and redis or have those services installed directly on your machine.
+
+## Install node
+* At the time of editing, this project requires Node 14.
+
+1. Make sure you have node installed with `npm -v`
+2. Install node if you don't have it. You may want to use `nvm` if you need access to multiple versions. Here is a [super helpful link](https://johnpapa.net/node-and-npm-without-sudo/) on installing node without `sudo`.
+
+## Install yarn
+3. Check if you have yarn installed with `yarn -v`
+4. If you don't have yarn, install with `npm install --global yarn`
+
+## Install and set up postgres
+1. [Install PostgreSQL](https://www.postgresql.org)
+  - On Linux, you can follow [these steps](https://linuxize.com/post/how-to-install-postgresql-on-debian-9/).
+  - If you are hoping to rely on your username with `sudo -u postgres createuser your_username -s`, you'll need to edit your `pg_hba.conf` to `trust` local connections to the db.
+  - Otherwise, you can create a user WITH a password (like bloom-dev, password bloom1) and put that in your `.env`:
+```
+> sudo -u postgres psql
+> CREATE USER lemmy WITH PASSWORD 'myPassword';
+```
+  - Restart the service afterward: `sudo service postgresql restart`
+2. Verify you have a postgres server running (this should happen automatically in the last step) with `psql postgres`. This should launch you into a `psql` shell, which you can exit with `\quit`.
+3. Create a database with a name matching your ldap:
+```
+$ psql postgress
+postgres=# CREATE DATABASE your_ldap_here;
+postgres=# \quit
+```
+
+## Install redis
+1. [Install Redis](https://redis.io/topics/quickstart)
+2. Open another terminal and start a redis server with `redis-server`.
+
 # Setting up the repo and database
+## Cloning the repository
 1. [Join GitHub](https://github.com/join).
-1. [Install git](https://github.com/git-guides/install-git) on your machine.
-1. Clone the repository.
+2. [Install git](https://github.com/git-guides/install-git) on your machine.
+3. Clone the repository.
 
     Run this in your terminal (and/or refer to [this guide](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository)):
 
     ```
     git clone git@github.com:CityOfDetroit/bloom.git
     ```
+4. In `backend/core`, copy `.env.template` into `.env`
+5. Edit `.env` to look like this:
+```
+PORT=3100
+NODE_ENV=development
+DATABASE_URL=postgres://your_ldap_here:something@localhost:5432/bloom
+REDIS_TLS_URL=redis://127.0.0.1:6379/0
+REDIS_URL=redis://127.0.0.1:6379/0
+REDIS_USE_TLS=0
+THROTTLE_TTL=60
+THROTTLE_LIMIT=2
+EMAIL_API_KEY='SOME-LONG-SECRET-KEY'
+EMAIL_FROM_ADDRESS='Bloom Dev Housing Portal <bloom-no-reply@exygy.dev>'
+APP_SECRET='SOME-LONG-SECRET-KEY'
+CLOUDINARY_SECRET=CLOUDINARY_SECRET
+CLOUDINARY_KEY=CLOUDINARY_KEY
+SECRET='SOME-LONG-SECRET-KEY'
+PARTNERS_BASE_URL=http://localhost:3001
+NEW_RELIC_APP_NAME=Bloom Backend Local
+NEW_RELIC_LICENSE_KEY=
+NEW_RELIC_ENABLED=false
+NEW_RELIC_LOG_ENABLED=false
+GOOGLE_API_ID=
+GOOGLE_API_KEY=
+GOOGLE_API_EMAIL=
+PARTNERS_PORTAL_URL=http://localhost:3001
+```
+6. Run `yarn install:all` from the main directory, which will run `yarn install` at both the top level and in `backend/core`.
+7. To seed the database, `yarn db:reseed`
+  - `psql` may give you permissions issues here. Locally you can give yourself superuser permissions as a workaround.
 
-1. Decide whether to use the Docker containers to manage postgres and redis or have those services installed directly on your machine.
-
-## Installing services directly
-1. [Install PostgreSQL](https://www.postgresql.org)
-1. [Install Redis](https://redis.io/topics/quickstart)
-
-Ensure that both services are running locally before proceeding.
 
 ## Using Docker containers
 1. [Install Docker](https://www.docker.com/get-started)
@@ -43,30 +102,3 @@ Ensure that both services are running locally before proceeding.
         ```
         docker-compose up -d redis postgres
         ````
-
-# Installing packages
-
-1. Install `npm` and `node`.
-
-    * At the time of editing, this project requires Node 14.
-    * For linux machines, install the node package manager using apt:
-
-    ```
-    sudo apt-get install npm
-    sudo npm install -g npm
-    ```
-
-    * If `node --version` returns anything other than 14, you'll need to install `nvm` or another way to manage node versions.
-    * Follow [the instructions](https://github.com/nvm-sh/nvm#installing-and-updating) for installing and configuring `nvm` to use Node 14
-
-1. Install `yarn`.
-
-    * Install `yarn` globally by using:
-    
-    ```
-    sudo npm install -g yarn
-    ```
-
-    * Although you could install it locally instead of globally by 
-
-1. Run `yarn install:all`, which will run `yarn install` at both the top level and in `backend/core`.
