@@ -17,8 +17,8 @@ NOTE: At the time of editing, this project requires Node 14.
 ## Set up database
 
 For managing redis and postgres, you need to decide whether to:
-* [Install and use directly on your machine]
-* [Install and use Docker containers]
+* [Install and use directly on your machine](https://github.com/CityOfDetroit/bloom/wiki/Getting-started#install-directly)
+* [Install and use Docker containers](https://github.com/CityOfDetroit/bloom/wiki/Getting-started#use-docker-containers)
 
 ## Install directly
 
@@ -45,7 +45,7 @@ postgres=# \quit
 1. Open a terminal and start a redis server with `redis-server`.
 1. To check that the server is running, open another terminal and run `redis-cli ping`.
 
-## Using Docker containers
+## Use Docker containers
 1. [Install Docker](https://www.docker.com/get-started)
 1. [Install Docker Compose](https://docs.docker.com/compose/install)
 1. Add this line to your `~/.bashrc` file for authentication to the postgres container as the correct user:
