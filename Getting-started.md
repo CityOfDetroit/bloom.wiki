@@ -35,7 +35,8 @@ postgres=# \quit
 
 ## Install redis
 1. [Install Redis](https://redis.io/topics/quickstart)
-2. Open another terminal and start a redis server with `redis-server`.
+2. Open a terminal and start a redis server with `redis-server`.
+3. To check that the server is running, open another terminal and run `redis-cli ping`.
 
 # Setting up the repo and database
 ## Cloning the repository
@@ -78,6 +79,11 @@ PARTNERS_PORTAL_URL=http://localhost:3001
 6. Run `yarn install:all` from the main directory, which will run `yarn install` at both the top level and in `backend/core`.
 7. To seed the database, `yarn db:reseed`
   - `psql` may give you permissions issues here. Locally you can give yourself superuser permissions as a workaround.
+8. Check that you can connect to the bloom database and run a simple query:
+```
+$ psql bloom
+bloom=# select count(*) from units;
+```
 
 
 ## Using Docker containers
