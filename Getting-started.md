@@ -80,7 +80,8 @@ postgres=# \quit
 
 1. Run `yarn install:all` from the main directory, which will run `yarn install` at both the top level and in `backend/core`.
 1. To seed the database, `yarn db:reseed`
-  - `psql` may give you permissions issues here. Locally you can give yourself superuser permissions as a workaround.
+    - `psql` may give you permissions issues here. Locally you can give yourself superuser permissions as a workaround.
+
 1. Check that you can connect to the bloom database and run a simple query:
 
     ```
