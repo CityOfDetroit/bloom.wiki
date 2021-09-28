@@ -17,6 +17,7 @@ This guide helps you get started running and interacting with a local developmen
 ## Installing services directly
 1. [Install PostgreSQL](https://www.postgresql.org)
 1. [Install Redis](https://redis.io/topics/quickstart)
+
 Ensure that both services are running locally before proceeding.
 
 ## Using Docker containers
