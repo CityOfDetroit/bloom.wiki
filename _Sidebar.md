@@ -14,5 +14,6 @@
 ## Technical docs
   * [Listing schema](https://github.com/CityOfDetroit/bloom/wiki/Listing-schema)
   * [Docker setup](https://github.com/CityOfDetroit/bloom/wiki/Docker-setup)
+  * [UI text and translations](https://github.com/CityOfDetroit/bloom/wiki/How-it-works:-UI-text-and-translations)
 ## [Deployment](https://github.com/CityOfDetroit/bloom/wiki/Deployment)
 ## [Troubleshooting](https://github.com/CityOfDetroit/bloom/wiki/Troubleshooting)
