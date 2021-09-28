@@ -26,10 +26,10 @@ See also [Bloom's setup wiki](https://github.com/bloom-housing/bloom/wiki/Setup)
 ```
   - Restart the service afterward: `sudo service postgresql restart`
 2. Verify you have a postgres server running (this should happen automatically in the last step) with `psql postgres`. This should launch you into a `psql` shell, which you can exit with `\quit`.
-3. Create a database with a name matching your ldap:
+3. Create a database with a name matching your username:
 ```
 $ psql postgress
-postgres=# CREATE DATABASE your_ldap_here;
+postgres=# CREATE DATABASE your_username_here;
 postgres=# \quit
 ```
 
