@@ -50,40 +50,43 @@ postgres=# \quit
     git clone git@github.com:CityOfDetroit/bloom.git
     ```
 1. In `backend/core`, copy `.env.template` into `.env`
-15. Edit `.env` to look like this:
-```
-PORT=3100
-NODE_ENV=development
-DATABASE_URL=postgres://your_ldap_here:something@localhost:5432/bloom
-REDIS_TLS_URL=redis://127.0.0.1:6379/0
-REDIS_URL=redis://127.0.0.1:6379/0
-REDIS_USE_TLS=0
-THROTTLE_TTL=60
-THROTTLE_LIMIT=2
-EMAIL_API_KEY='SOME-LONG-SECRET-KEY'
-EMAIL_FROM_ADDRESS='Bloom Dev Housing Portal <bloom-no-reply@exygy.dev>'
-APP_SECRET='SOME-LONG-SECRET-KEY'
-CLOUDINARY_SECRET=CLOUDINARY_SECRET
-CLOUDINARY_KEY=CLOUDINARY_KEY
-SECRET='SOME-LONG-SECRET-KEY'
-PARTNERS_BASE_URL=http://localhost:3001
-NEW_RELIC_APP_NAME=Bloom Backend Local
-NEW_RELIC_LICENSE_KEY=
-NEW_RELIC_ENABLED=false
-NEW_RELIC_LOG_ENABLED=false
-GOOGLE_API_ID=
-GOOGLE_API_KEY=
-GOOGLE_API_EMAIL=
-PARTNERS_PORTAL_URL=http://localhost:3001
-```
-6. Run `yarn install:all` from the main directory, which will run `yarn install` at both the top level and in `backend/core`.
-7. To seed the database, `yarn db:reseed`
+1. Edit `.env` to look like this:
+
+    ```
+    PORT=3100
+    NODE_ENV=development
+    DATABASE_URL=postgres://your_ldap_here:something@localhost:5432/bloom
+    REDIS_TLS_URL=redis://127.0.0.1:6379/0
+    REDIS_URL=redis://127.0.0.1:6379/0
+    REDIS_USE_TLS=0
+    THROTTLE_TTL=60
+    THROTTLE_LIMIT=2
+    EMAIL_API_KEY='SOME-LONG-SECRET-KEY'
+    EMAIL_FROM_ADDRESS='Bloom Dev Housing Portal <bloom-no-reply@exygy.dev>'
+    APP_SECRET='SOME-LONG-SECRET-KEY'
+    CLOUDINARY_SECRET=CLOUDINARY_SECRET
+    CLOUDINARY_KEY=CLOUDINARY_KEY
+    SECRET='SOME-LONG-SECRET-KEY'
+    PARTNERS_BASE_URL=http://localhost:3001
+    NEW_RELIC_APP_NAME=Bloom Backend Local
+    NEW_RELIC_LICENSE_KEY=
+    NEW_RELIC_ENABLED=false
+    NEW_RELIC_LOG_ENABLED=false
+    GOOGLE_API_ID=
+    GOOGLE_API_KEY=
+    GOOGLE_API_EMAIL=
+    PARTNERS_PORTAL_URL=http://localhost:3001
+    ```
+
+1. Run `yarn install:all` from the main directory, which will run `yarn install` at both the top level and in `backend/core`.
+1. To seed the database, `yarn db:reseed`
   - `psql` may give you permissions issues here. Locally you can give yourself superuser permissions as a workaround.
-8. Check that you can connect to the bloom database and run a simple query:
-```
-$ psql bloom
-bloom=# select count(*) from units;
-```
+1. Check that you can connect to the bloom database and run a simple query:
+
+    ```
+    $ psql bloom
+    bloom=# select count(*) from units;
+    ```
 
 
 ## Using Docker containers
