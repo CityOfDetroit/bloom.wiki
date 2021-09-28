@@ -14,7 +14,7 @@ DO THE FOLLOWING:
 <label className="field-label">{t(filterState.rentRange)}</label>
 ```
 
-where `filterState.rentRange` is defined in general.json as follows: 
+where `filterState.rentRange` is defined in `general.json` as follows: 
 
 ```
 {
