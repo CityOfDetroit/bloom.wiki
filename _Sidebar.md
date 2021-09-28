@@ -1,6 +1,7 @@
 ## [Home](https://github.com/CityOfDetroit/bloom/wiki)
 ## Developer guide
   * [Getting started](https://github.com/CityOfDetroit/bloom/wiki/Getting-Started)
+  * [Testing](https://github.com/CityOfDetroit/bloom/wiki/Testing)
   * [Helpful links](https://github.com/CityOfDetroit/bloom/wiki/Helpful-Links)
 ## Common workflows
   * [Regenerating backend-swagger](https://github.com/CityOfDetroit/bloom/wiki/Regenerate-backend-swagger.ts)
