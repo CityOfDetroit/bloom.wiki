@@ -1,4 +1,4 @@
-To add a new filter to the frontend, see [this doc](https://github.com/CityOfDetroit/bloom/wiki/Add-a-new-frontend-filter)
+To add a new filter to the frontend, see [this doc](https://github.com/CityOfDetroit/bloom/wiki/Add-a-new-frontend-filter).
 
 Design Doc for filters is in Box [here](https://app.box.com/integrations/googledss/openGoogleEditor?fileId=839071952572&trackingId=3#heading=h.irnobk67kgmb). Note that URL format may have changed since it was written.
 
