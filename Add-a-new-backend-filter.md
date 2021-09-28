@@ -1,4 +1,6 @@
-Design Doc for filters is in Box [here](https://app.box.com/integrations/googledss/openGoogleEditor?fileId=839071952572&trackingId=3#heading=h.irnobk67kgmb). Note that URL format may have changed since it was written
+To add a new filter to the frontend, see [this doc](https://github.com/CityOfDetroit/bloom/wiki/Add-a-new-frontend-filter)
+
+Design Doc for filters is in Box [here](https://app.box.com/integrations/googledss/openGoogleEditor?fileId=839071952572&trackingId=3#heading=h.irnobk67kgmb). Note that URL format may have changed since it was written.
 
 There are a couple steps necessary to add a new filter. They differ slightly if the filter value can be looked up in the database directly (a “generic filter”), or if it will need to be transformed into a new value when adding it to the query (a “custom filter”).
 
