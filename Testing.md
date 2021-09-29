@@ -28,10 +28,10 @@ NOTE: these tests should be performed in both Desktop view and Mobile view.
 
 ## Partners site
 
-* Adding a listing
+* Add a listing
     * Ensure form validation with minimal data
     * With individual units or unit summaries
-* Editing a listing
+* Edit a listing
     * Edit unit summaries or individual units
 
 # Backend core tests
