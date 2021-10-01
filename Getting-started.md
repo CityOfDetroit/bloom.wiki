@@ -108,6 +108,7 @@ postgres=# \quit
     PARTNERS_PORTAL_URL=http://localhost:3001
     ```
 
+1. Copy `sites/public/.env.template` and `sites/partners/.env.template` to their respective `.env` files.
 1. Run `yarn install:all` from the main directory, which will run `yarn install` at both the top level and in `backend/core`.
 1. To seed the database, `yarn db:reseed`
     - `psql` may give you permissions issues here. Locally you can give yourself superuser permissions as a workaround.
