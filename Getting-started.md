@@ -25,6 +25,10 @@ NOTE: At the time of editing, this project requires Node 14.
     ```
     git clone git@github.com:CityOfDetroit/bloom.git
     ```
+1. Configure the `upstream` repo:
+    ```
+    git remote add upstream https://github.com/bloom-housing/bloom.git
+    ```
 1. In `backend/core`, copy `.env.template` into `.env`
 1. Copy `sites/public/.env.template` and `sites/partners/.env.template` to their respective `.env` files.
 1. Run `yarn install:all` from the main directory, which will run `yarn install` at both the top level and in `backend/core`.
