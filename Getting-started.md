@@ -120,6 +120,7 @@ postgres=# \quit
 1. To seed the database with a variety of listings (including CA listings), `cd backend/core` and `yarn db:reseed`.
     - For Detroit-only listings, use `yarn db:reseed:detroit`.
     - `psql` may give you permissions issues here. Locally you can give yourself superuser permissions as a workaround.
+    - Some installations of `psql` use a different default port value. If `psql` gives error messages about socket 5433, try adding `export PGPORT=5432` to your `~/.bashrc`.
 
 1. Check that you can connect to the bloom database and run a simple query:
 
