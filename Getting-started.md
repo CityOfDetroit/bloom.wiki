@@ -102,7 +102,10 @@ postgres=# \quit
     export PGUSER=postgres
     export PGPASSWORD=postgres
     ```
-
+1. Change the `DATABASE_URL` line in your .env to be:
+    ```
+    DATABASE_URL=postgres://localhost:5432/bloom
+    ```
 1. Navigate to the `bloom` directory that you created when you cloned the repo and run the following:
 
     ```
