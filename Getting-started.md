@@ -68,9 +68,9 @@ For managing redis and postgres, you need to decide whether to:
 * [Install and use directly on your machine](https://github.com/CityOfDetroit/bloom/wiki/Getting-started#install-directly)
 * [Install and use Docker containers](https://github.com/CityOfDetroit/bloom/wiki/Getting-started#use-docker-containers)
 
-## Install directly
+### Install directly
 
-### Install and set up postgres
+#### Install and set up postgres
 1. [Install PostgreSQL](https://www.postgresql.org)
   - On Linux, you can follow [these steps](https://linuxize.com/post/how-to-install-postgresql-on-debian-9/).
   - If you are hoping to rely on your username with `sudo -u postgres createuser your_username -s`, you'll need to edit your `pg_hba.conf` to `trust` local connections to the db.
@@ -88,12 +88,12 @@ postgres=# CREATE DATABASE your_username_here;
 postgres=# \quit
 ```
 
-### Install redis
+#### Install redis
 1. [Install Redis](https://redis.io/topics/quickstart)
 1. Open a terminal and start a redis server with `redis-server`.
 1. To check that the server is running, open another terminal and run `redis-cli ping`.
 
-## Use Docker containers
+### Use Docker containers
 1. [Install Docker](https://www.docker.com/get-started)
 1. [Install Docker Compose](https://docs.docker.com/compose/install)
 1. Add these lines to your `~/.bashrc` file for authentication to the postgres container as the correct user:
