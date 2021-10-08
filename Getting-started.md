@@ -13,6 +13,54 @@ NOTE: At the time of editing, this project requires Node 14.
 ## Install yarn
 * Check if you have yarn installed with `yarn -v`
 * If you don't have yarn, install with `npm install --global yarn`
+# Setting up the repo and database
+
+## Cloning the repository
+1. [Join GitHub](https://github.com/join).
+1. [Install git](https://github.com/git-guides/install-git) on your machine.
+1. Clone the repository.
+
+    Run this in your terminal (and/or refer to [this guide](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository)):
+
+    ```
+    git clone git@github.com:CityOfDetroit/bloom.git
+    ```
+1. In `backend/core`, copy `.env.template` into `.env`
+1. Edit `.env` to look like this:
+
+    ```
+    PORT=3100
+    NODE_ENV=development
+    DATABASE_URL=postgres://your_ldap_here:something@localhost:5432/bloom
+    REDIS_TLS_URL=redis://127.0.0.1:6379/0
+    REDIS_URL=redis://127.0.0.1:6379/0
+    REDIS_USE_TLS=0
+    THROTTLE_TTL=60
+    THROTTLE_LIMIT=2
+    EMAIL_API_KEY='SOME-LONG-SECRET-KEY'
+    EMAIL_FROM_ADDRESS='Bloom Dev Housing Portal <bloom-no-reply@exygy.dev>'
+    APP_SECRET='SOME-LONG-SECRET-KEY'
+    CLOUDINARY_SECRET=CLOUDINARY_SECRET
+    CLOUDINARY_KEY=CLOUDINARY_KEY
+    SECRET='SOME-LONG-SECRET-KEY'
+    PARTNERS_BASE_URL=http://localhost:3001
+    NEW_RELIC_APP_NAME=Bloom Backend Local
+    NEW_RELIC_LICENSE_KEY=
+    NEW_RELIC_ENABLED=false
+    NEW_RELIC_LOG_ENABLED=false
+    GOOGLE_API_ID=
+    GOOGLE_API_KEY=
+    GOOGLE_API_EMAIL=
+    PARTNERS_PORTAL_URL=http://localhost:3001
+    ```
+
+    NOTE: If you're running redis and postgres through Docker, you should instead use
+    ```
+    DATABASE_URL=postgres://localhost:5432/bloom
+    ```
+
+1. Copy `sites/public/.env.template` and `sites/partners/.env.template` to their respective `.env` files.
+1. Run `yarn install:all` from the main directory, which will run `yarn install` at both the top level and in `backend/core`.
 
 ## Set up database
 
@@ -70,53 +118,7 @@ postgres=# \quit
         ````
       You can stop running the containers in the background via `docker-compose down`
 
-# Setting up the repo and database
-## Cloning the repository
-1. [Join GitHub](https://github.com/join).
-1. [Install git](https://github.com/git-guides/install-git) on your machine.
-1. Clone the repository.
-
-    Run this in your terminal (and/or refer to [this guide](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository)):
-
-    ```
-    git clone git@github.com:CityOfDetroit/bloom.git
-    ```
-1. In `backend/core`, copy `.env.template` into `.env`
-1. Edit `.env` to look like this:
-
-    ```
-    PORT=3100
-    NODE_ENV=development
-    DATABASE_URL=postgres://your_ldap_here:something@localhost:5432/bloom
-    REDIS_TLS_URL=redis://127.0.0.1:6379/0
-    REDIS_URL=redis://127.0.0.1:6379/0
-    REDIS_USE_TLS=0
-    THROTTLE_TTL=60
-    THROTTLE_LIMIT=2
-    EMAIL_API_KEY='SOME-LONG-SECRET-KEY'
-    EMAIL_FROM_ADDRESS='Bloom Dev Housing Portal <bloom-no-reply@exygy.dev>'
-    APP_SECRET='SOME-LONG-SECRET-KEY'
-    CLOUDINARY_SECRET=CLOUDINARY_SECRET
-    CLOUDINARY_KEY=CLOUDINARY_KEY
-    SECRET='SOME-LONG-SECRET-KEY'
-    PARTNERS_BASE_URL=http://localhost:3001
-    NEW_RELIC_APP_NAME=Bloom Backend Local
-    NEW_RELIC_LICENSE_KEY=
-    NEW_RELIC_ENABLED=false
-    NEW_RELIC_LOG_ENABLED=false
-    GOOGLE_API_ID=
-    GOOGLE_API_KEY=
-    GOOGLE_API_EMAIL=
-    PARTNERS_PORTAL_URL=http://localhost:3001
-    ```
-
-    NOTE: If you're running redis and postgres through Docker, you should instead use
-    ```
-    DATABASE_URL=postgres://localhost:5432/bloom
-    ```
-
-1. Copy `sites/public/.env.template` and `sites/partners/.env.template` to their respective `.env` files.
-1. Run `yarn install:all` from the main directory, which will run `yarn install` at both the top level and in `backend/core`.
+## Seeding the database
 1. To seed the database with a variety of listings (including CA listings), `cd backend/core` and `yarn db:reseed`.
     - For Detroit-only listings, use `yarn db:reseed:detroit`.
     - `psql` may give you permissions issues here. Locally you can give yourself superuser permissions as a workaround.
