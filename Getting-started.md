@@ -48,10 +48,11 @@ postgres=# \quit
 ## Use Docker containers
 1. [Install Docker](https://www.docker.com/get-started)
 1. [Install Docker Compose](https://docs.docker.com/compose/install)
-1. Add this line to your `~/.bashrc` file for authentication to the postgres container as the correct user:
+1. Add these lines to your `~/.bashrc` file for authentication to the postgres container as the correct user:
 
     ```
     export PGUSER=postgres
+    export PGPASSWORD=postgres
     ```
 
 1. Navigate to the `bloom` directory that you created when you cloned the repo and run the following:
@@ -67,6 +68,7 @@ postgres=# \quit
         ```
         docker-compose up -d redis postgres
         ````
+      You can stop running the containers in the background via `docker-compose down`
 
 # Setting up the repo and database
 ## Cloning the repository
@@ -106,6 +108,11 @@ postgres=# \quit
     GOOGLE_API_KEY=
     GOOGLE_API_EMAIL=
     PARTNERS_PORTAL_URL=http://localhost:3001
+    ```
+
+    NOTE: If you're running redis and postgres through Docker, you should instead use
+    ```
+    DATABASE_URL=postgres://localhost:5432/bloom
     ```
 
 1. Copy `sites/public/.env.template` and `sites/partners/.env.template` to their respective `.env` files.
