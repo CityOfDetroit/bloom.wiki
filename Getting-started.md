@@ -102,7 +102,7 @@ postgres=# \quit
     export PGUSER=postgres
     export PGPASSWORD=postgres
     ```
-1. Change the `DATABASE_URL` line in your .env to be:
+1. If you haven't already, change the `DATABASE_URL` line in your .env to be:
     ```
     DATABASE_URL=postgres://localhost:5432/bloom
     ```
