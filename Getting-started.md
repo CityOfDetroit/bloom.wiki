@@ -63,6 +63,8 @@ postgres=# \quit
 ### Use Docker containers
 1. [Install Docker](https://www.docker.com/get-started)
 1. [Install Docker Compose](https://docs.docker.com/compose/install)
+1. Install psql globally
+    * `sudo apt-get install postgresql-client`
 1. Add these lines to your `~/.bashrc` file for authentication to the postgres container as the correct user:
 
     ```
