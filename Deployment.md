@@ -1,5 +1,12 @@
 # Running database migrations on the deployed CloudSQL instance
 
+- Ensure you do not have a postgres instance running locally. `psql` should fail, or try running one of these commands:
+  ```
+  # linux:
+  sudo service postgresql stop
+  # mac:
+  brew services stop postgresql
+  ```
 - `cd bin/`
 - `cp .env.template .env`
 - Replace values in `.env` with real production values
