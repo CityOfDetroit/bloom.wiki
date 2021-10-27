@@ -1,5 +1,16 @@
 # Running database migrations on the deployed CloudSQL instance
 
+## One-time setup
+
+- Install [Cloud SDK](https://cloud.google.com/sdk/docs/install#installation_instructions)
+- `gcloud auth login` to login
+- Set environment variables
+  - `cd bin/`
+  - `cp .env.template .env`
+  - Replace INSTANCE_CONNECTION_NAME, PGUSER, and PGPASSWORD with the appropriate values for the deployed instance.
+
+## Run the migration on the deployed instance
+
 - Ensure you do not have a postgres instance running locally. `psql` should fail, or try running one of these commands:
   ```
   # linux:
@@ -8,8 +19,6 @@
   brew services stop postgresql
   ```
 - `cd bin/`
-- `cp .env.template .env`
-- Replace values in `.env` with real production values
 - `./run_prod_database_migration.sh`
 
 # Breakglass access to the deployed CloudSQL instance
