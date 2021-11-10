@@ -18,6 +18,11 @@
   # mac:
   brew services stop postgresql
   ```
+- Ensure you are on the main branch:
+  ```
+  git checkout main
+  git pull
+  ```
 - `cd bin/`
 - `./run_prod_database_migration.sh`
 
