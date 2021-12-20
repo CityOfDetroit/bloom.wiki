@@ -40,7 +40,10 @@
   ./cloud_sql_proxy -instances=INSTANCE_CONNECTION_NAME=tcp:5432
   ```
 - Change env variables to production values.
-  - It is sufficient for your .env file to have `DATABASE_URL=postgres://PRODUCTION_USER:PRODUCTION_PW@localhost:5432/bloom`.
+  ```
+  export PGUSER=<PRODUCTION_USER>
+  export PGPASSWORD=<PRODUCTION_PW>
+  ```
 - To reseed the production database, you will need to manually run psql commands to create the database.
   - This is due to the fact that psql by default dos not use the TCP socket that the proxy is connected on.
   ```
