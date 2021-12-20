@@ -41,3 +41,19 @@
   ```
 - Change env variables to production values.
   - It is sufficient for your .env file to have `DATABASE_URL=postgres://PRODUCTION_USER:PRODUCTION_PW@localhost:5432/bloom`.
+- To reseed the production database, you will need to manually run psql commands to create the database.
+  - This is due to the fact that psql by default dos not use the TCP socket that the proxy is connected on.
+  ```
+  psql -h 127.0.0.1 -c 'DROP DATABASE IF EXISTS bloom;'
+  psql -h 127.0.0.1 -c 'CREATE DATABASE bloom;'
+  psql -h 127.0.0.1 -d bloom -c 'CREATE EXTENSION IF NOT EXISTS "uuid-ossp";'
+  ```
+- Ensure that you're in the backend/core directory.
+  ```
+  cd backend/core
+  ```
+- Then run the migration scripts and seed the database.
+  ```
+  yarn db:migration:run
+  yarn db:seed:detroit
+  ```
