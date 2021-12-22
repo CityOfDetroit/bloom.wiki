@@ -17,6 +17,7 @@
   * [UI text and translations](https://github.com/CityOfDetroit/bloom/wiki/How-it-works:-UI-text-and-translations)
   * [Bloom tech stack](https://github.com/bloom-housing/bloom/wiki/Tech-Stack-&-Design-Stack)
   * [Bloom overview diagram](https://github.com/bloom-housing/bloom/wiki/Overview)
+  * [Accessibility Features](https://github.com/CityOfDetroit/bloom/wiki/Accessibility-Features)
 ## [Deployment](https://github.com/CityOfDetroit/bloom/wiki/Deployment)
 ## [Troubleshooting](https://github.com/CityOfDetroit/bloom/wiki/Troubleshooting)
 ## Helpful links
