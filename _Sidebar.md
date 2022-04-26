@@ -11,6 +11,7 @@
 ## Fork interactions
   * [Contributing Upstream](https://github.com/CityOfDetroit/bloom/wiki/Contributing-Upstream)
   * [Merging Downstream](https://github.com/CityOfDetroit/bloom/wiki/Merging-Downstream)
+  * [UI Components Divergences](https://github.com/CityOfDetroit/bloom/wiki/Divergences-in-ui-components-between-Detroit-and-Core)
 ## Technical docs
   * [Listing schema](https://github.com/CityOfDetroit/bloom/wiki/Listing-schema)
   * [Docker setup](https://github.com/CityOfDetroit/bloom/wiki/Docker-setup)
