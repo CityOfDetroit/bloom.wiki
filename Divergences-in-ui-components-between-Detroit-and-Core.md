@@ -1,2 +1,41 @@
 Using this to track a list of differences in the `ui-components` package between the two repos in the hopes of eventually reconciling them and allowing Detroit to use the Core version of the package without modification.
 
+## Components list (aka `index.ts`)
+
+* Detroit has an `actions/FavoriteButton`, Core does not
+* Detroit has a `filters` helper file, Core does not
+* Detroit commented out the `tableSummaries` helpers
+* Core has `page_components/ApplicationTimeline`, Detroit does not
+* Core has `page_components/sign-in/FormTerms`, Detroit does not
+* Core has `page_components/sign-in/ResendConfirmationModal`, Detroit does not
+* Detroit has the older sidebar components such as `OpenHouseEvent` (this was all recently refactored in Core)
+* Detroit doesn't have the new `CategoryTable` components
+
+## Actions
+
+* Detroit doesn't have the new CSS variables theming changeset for `Button` yet
+* Detroit's `LinkButton` has an extra `linkProps` prop, Core does not
+
+## Auth
+
+* There are a number of differences between Detroit & Core in `AuthContext`, `RequireLogin`, & `timeout` — I'm not sure if that's due to recent updates in Core or an actual divergence
+
+## Blocks
+
+* `ActionBlock` and `FormCard` have different heading levels in Detroit vs. Core
+* Detroit's tag styling in `ImageCard` is different
+
+## Forms
+
+* Many diffs in `FieldGroup` — I'm not sure if that's due to recent updates in Core or an actual divergence
+
+## Global
+
+* Detroit added `accentLight` to `global/AppearanceTypes`
+* Core has all the new Bloom Design Tokens
+* Detroit changed `h2` styles in `homepage.scss`
+* Core has added new Markdown styles
+* Core updated `mixins.scss` to use the new Design Tokens
+* Big diff in `tables.scss` — I think it may be due to new Core stuff however
+* Detroit text color change in `text.scss`
+* Big diff in `vendor/AgPagination` — I'm not sure if that's due to recent updates in Core or an actual divergence
