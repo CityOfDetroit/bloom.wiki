@@ -39,3 +39,16 @@ Using this to track a list of differences in the `ui-components` package between
 * Big diff in `tables.scss` — I think it may be due to new Core stuff however
 * Detroit text color change in `text.scss`
 * Big diff in `vendor/AgPagination` — I'm not sure if that's due to recent updates in Core or an actual divergence
+
+## Headers
+
+* The Core version of `Heading` is newer
+* The Detroit version of `Hero` contains specific visual/content changes which will need to be reconciled/backported
+* The Core version of `PageHeader` features the 2nd-gen styling updates
+* Differences between Detroit & Core in `SiteHeader`
+
+## Helpers
+
+* Detroit has `filters` only
+* Detroit has updates in `formOptions`
+* Differences between Detroit & Core in `tableSummaries`
