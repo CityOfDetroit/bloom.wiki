@@ -49,6 +49,18 @@ Using this to track a list of differences in the `ui-components` package between
 
 ## Helpers
 
-* Detroit has `filters` only
+* Detroit only has `filters`, `regionNeighborhoodMap`, & `translationHelpers`
 * Detroit has updates in `formOptions`
 * Differences between Detroit & Core in `tableSummaries`
+
+## Icons
+
+* Detroit has an extra icon style, Core has new icons and Detroit has different new icons
+
+## Locales
+
+* A variety of issues with locales, including that Detroit has `ar` and `bn` files in ui-components rather than in `sites/public`
+
+## Navigation
+
+* Differences between Detroit & Core in `FooterNav`, `LanguageNav`
