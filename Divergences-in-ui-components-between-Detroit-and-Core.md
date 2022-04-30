@@ -64,3 +64,25 @@ Using this to track a list of differences in the `ui-components` package between
 ## Navigation
 
 * Differences between Detroit & Core in `FooterNav`, `LanguageNav`
+
+## Overlays
+
+* Core updates in `ProgressNav`, `Drawer`, `Overlay`, & `Modal`
+* Core missing class name customization in `LoadingOverlay` which Detroit has
+
+## Page/Listing Components
+
+* Core only has `ApplicationTimeline`
+* Core missing class name customization in `AdditionalFees`
+* Storybook & testing fix in `ContentAccordion`
+* Differences between Detroit & Core in `ListingCard`
+* Differences between Detroit & Core in `UnitTables`
+* Detroit still has the old events components like `EventDateSection` and `OpenHouseEvent`
+* Core has an extra `watch` statement in `FormSignIn` 
+* Core only has `FormTerms`, `ResendConfirmationModal`
+
+
+## Sections
+
+* Detroit class name customizability in `GridSection` and `ListSection`
+* 
