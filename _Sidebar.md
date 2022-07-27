@@ -22,6 +22,7 @@
   * [Cron Task for 'Reminder to Update' Email Notifications](https://github.com/CityOfDetroit/bloom/wiki/Cron-Task-for-'Reminder-to-Update'-Email-Notifications)
   * [Import scripts](https://github.com/CityOfDetroit/bloom/wiki/Backend-Import-Scripts)
 ## [Deployment](https://github.com/CityOfDetroit/bloom/wiki/Deployment)
+* [Production Release](https://github.com/CityOfDetroit/bloom/wiki/Release---Heroku-&-Netlify)
 ## [Troubleshooting](https://github.com/CityOfDetroit/bloom/wiki/Troubleshooting)
 ## Helpful links
   * [Bloom repository](https://github.com/bloom-housing/bloom)
